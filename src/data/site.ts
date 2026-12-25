@@ -7,14 +7,18 @@ export const person = {
   familyName: 'Dinerstein',
   email: 'holler@missionmike.dev',
   jobTitle: 'Chief Technology Officer',
-  description: 'Michael Dinerstein is a software developer and graphic artist residing in Idaho.',
+  description:
+    'Michael Dinerstein is a software developer, content creator, graphic artist, and musician residing in Idaho.',
   imagePath: '/static/images/missionmike-profile.jpg',
   locationName: 'Idaho',
+  occupations: ['Software developer', 'Content creator', 'Graphic artist', 'Musician'],
   knowsAbout: [
     'Software development',
     'Full-stack web development',
     'UI/UX design',
     'Graphic design',
+    'Content creation',
+    'Music production',
   ],
   sameAs: [
     'https://github.com/missionmike',

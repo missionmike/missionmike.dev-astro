@@ -80,6 +80,10 @@ function personNode(): JsonLdNode {
         name: 'United States',
       },
     },
+    hasOccupation: person.occupations.map((name) => ({
+      '@type': 'Occupation',
+      name,
+    })),
     knowsAbout: [...person.knowsAbout],
     sameAs: [...person.sameAs],
   };
