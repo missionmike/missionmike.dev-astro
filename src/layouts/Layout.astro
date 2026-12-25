@@ -4,14 +4,28 @@ import Header from '../components/Header/Header.astro';
 import Footer from '../components/Footer.astro';
 import AosInit from '../components/AosInit.astro';
 import ThemeScript from '../components/ThemeScript.astro';
+import JsonLd from '../components/JsonLd.astro';
+import { website } from '../data/site';
+import { absoluteUrl, buildPageGraph, type JsonLdNode, type PageType } from '../utils/schema';
 
 interface Props {
   title: string;
-  description: string;
+  description?: string;
+  pageType?: PageType;
+  jsonLd?: JsonLdNode | JsonLdNode[];
 }
 
-const { title, description } = Astro.props;
+const { title, description = website.description, pageType, jsonLd } = Astro.props;
 const gtmId = import.meta.env.PUBLIC_GTM_ID;
+const canonicalUrl = absoluteUrl(Astro.url.pathname);
+const extraJsonLd = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
+const pageGraph = buildPageGraph({
+  pathname: Astro.url.pathname,
+  title,
+  description,
+  pageType,
+  extra: extraJsonLd,
+});
 ---
 
 <!doctype html>
@@ -29,6 +43,8 @@ const gtmId = import.meta.env.PUBLIC_GTM_ID;
     <meta name="generator" content={Astro.generator} />
     <title>{title}</title>
     <meta name="description" content={description} />
+    <link rel="canonical" href={canonicalUrl} />
+    <JsonLd data={pageGraph} />
     <link
       rel="stylesheet"
       href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"

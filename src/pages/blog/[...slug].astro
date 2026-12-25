@@ -3,6 +3,7 @@ import { getCollection, render } from 'astro:content';
 import Layout from '../../layouts/Layout.astro';
 import { components } from '../../components/mdx-components';
 import type { CollectionEntry } from 'astro:content';
+import { blogPostingNode } from '../../utils/schema';
 
 export async function getStaticPaths() {
   const posts = await getCollection('posts');
@@ -14,9 +15,22 @@ export async function getStaticPaths() {
 
 const { post } = Astro.props as { post: CollectionEntry<'posts'> };
 const { Content } = await render(post);
+const description = post.data.summary || post.data.title;
 ---
 
-<Layout title={post.data.title} description={post.data.summary}>
+<Layout
+  title={post.data.title}
+  description={description}
+  jsonLd={blogPostingNode({
+    pathname: Astro.url.pathname,
+    title: post.data.title,
+    description,
+    datePublished: post.data.date,
+    dateModified: post.data.updated,
+    featuredImage: post.data.featuredImage,
+    tags: post.data.tags,
+  })}
+>
   <article class="container py-5">
     {post.data.featuredImage && (
       <div class="featured-image-container mb-4">

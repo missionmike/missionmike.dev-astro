@@ -1,6 +1,7 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import { Image } from 'astro:assets';
+import { person } from '../data/site';
 
 const title = 'About | Mission Mike';
 const description =
@@ -9,7 +10,7 @@ const description =
   'Perpetual project juggler, serial domain registrar, compulsive refactorer.';
 ---
 
-<Layout title={title} description={description}>
+<Layout title={title} description={description} pageType="ProfilePage">
   <div class="container py-5">
     <div class="row justify-content-center">
       <div class="col-lg-8">
@@ -130,7 +131,7 @@ const description =
             >
               <i class="fab fa-discord me-2"></i>Discord
             </a>
-            <a href="mailto:md@missionmike.dev" class="btn btn-outline-secondary">
+            <a href={`mailto:${person.email}`} class="btn btn-outline-secondary">
               <i class="fas fa-envelope me-2"></i>Email
             </a>
           </div>

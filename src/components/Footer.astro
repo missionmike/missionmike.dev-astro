@@ -1,4 +1,6 @@
 ---
+import { person } from '../data/site';
+
 const currentYear = new Date().getFullYear();
 ---
 
@@ -37,11 +39,7 @@ const currentYear = new Date().getFullYear();
           >
             <i class="fab fa-discord"></i>
           </a>
-          <a
-            href="mailto:md@missionmike.dev"
-            class="btn btn-sm btn-outline-secondary"
-            title="Email"
-          >
+          <a href={`mailto:${person.email}`} class="btn btn-sm btn-outline-secondary" title="Email">
             <i class="fas fa-envelope"></i>
           </a>
         </div>

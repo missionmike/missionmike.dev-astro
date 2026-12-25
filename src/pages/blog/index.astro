@@ -3,6 +3,7 @@ import { getCollection } from 'astro:content';
 import Layout from '../../layouts/Layout.astro';
 import BlogPreview from '../../components/blog/BlogPreview.astro';
 import type { CollectionEntry } from 'astro:content';
+import { blogNode } from '../../utils/schema';
 
 type Post = CollectionEntry<'posts'>;
 
@@ -27,6 +28,8 @@ const legacyPosts = sortedPosts.filter((post: Post) => post.data.tags?.includes(
 <Layout
   title="Blog | Mission Mike"
   description="Read about software development, career growth, and more from Mission Mike."
+  pageType="CollectionPage"
+  jsonLd={blogNode()}
 >
   <div class="container py-5">
     <h1 class="mb-4">Blog Posts</h1>
