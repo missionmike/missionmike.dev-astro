@@ -1,0 +1,56 @@
+---
+title: 'Mission Mike Music'
+date: '2026-12-24'
+tags: ['Astro', 'Music', 'Cloudflare R2']
+draft: false
+featured: true
+summary: >
+  A public catalog of original music from 1999 to 2012. Stream a release, or download MP3 and WAV
+  files under a free creator license.
+featuredImage: 'projects/missionmike-music.png'
+gitHubUrl: 'https://github.com/missionmike/missionmikemusic'
+liveUrl: 'https://music.missionmike.dev'
+order: 2
+---
+
+I spent a long stretch of years making beats, instrumentals, and electronic tracks. That catalog now
+lives at <a href="https://music.missionmike.dev">music.missionmike.dev</a>.
+
+The site is a public archive of **23 collections and 395 tracks**, from the Monsta Majick albums in
+1999 through the West Coast Chronicles releases in 2012. Stream a track in the browser, open it on
+YouTube or Apple Music when a link is available, or download the MP3 and WAV files.
+
+## What's in the catalog
+
+The collections follow the path of the music itself:
+
+- **Monsta Majick** (1999–2000) — early electronic and techno-inspired albums
+- **Northeast Chronicles** (2002–2007) — instrumentals from the East Coast years, including an EDM
+  set
+- **West Coast Chronicles** (2008–2012) — hip hop instrumentals named for places and seasons in LA
+- **Collection I, Collection II, and Pi** — additional instrumental albums from 2009–2011. These used to have rap vocals over the instrumentals, but I removed them to focus on the music.
+
+## Free creator license
+
+All tracks are available under a
+[Free Creator Music License](https://music.missionmike.dev/license). You can use the music as
+background audio in YouTube videos, livestreams, podcasts, short-form social clips, indie games, and
+personal projects. Not required, but it would be amazing if you could credit me! Please credit:
+
+> Music by Mission Mike — https://music.missionmike.dev
+
+The license does not allow Content ID registration, standalone resale, AI training, or use in
+explicit or hateful content. For TV, film, ads, or commercial vocal releases, contact
+[holler@missionmike.dev](mailto:holler@missionmike.dev).
+
+## How the site is built
+
+This is a static [Astro](https://astro.build) site. Each release is a JSON file in the content
+collection. At build time those files become the catalog page and a public
+[`catalog.json`](https://music.missionmike.dev/catalog.json).
+
+Audio files live in a Cloudflare R2 bucket and are served from
+[audiocdn.missionmike.dev](https://audiocdn.missionmike.dev). GitHub Actions builds the site and
+publishes it to GitHub Pages.
+
+The source is on [GitHub](https://github.com/missionmike/missionmikemusic).

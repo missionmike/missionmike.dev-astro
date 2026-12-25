@@ -11,7 +11,7 @@ const projects = await getCollection('projects', ({ data }: Project) => {
 
 // Sort projects by order if available, then by title
 const sortedProjects: Project[] = projects.sort((a: Project, b: Project) => {
-  if (a.data.order && b.data.order) {
+  if (a.data.order !== undefined && b.data.order !== undefined) {
     return a.data.order - b.data.order;
   }
   return a.data.title.localeCompare(b.data.title);
@@ -26,6 +26,9 @@ const sortedProjects: Project[] = projects.sort((a: Project, b: Project) => {
         <ProjectPreview
           project={{
             ...project.data,
+            summary: project.data.summary || '',
+            tags: project.data.tags || [],
+            githubUrl: project.data.gitHubUrl,
             path: `/project/${project.id}`,
           }}
         />

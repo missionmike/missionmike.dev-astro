@@ -26,7 +26,9 @@ const projects = defineCollection({
     updated: z.string().optional(),
     featuredImage: z.string().optional(),
     draft: z.boolean().optional(),
+    featured: z.boolean().optional(),
     gitHubUrl: z.string().optional(),
+    liveUrl: z.string().optional(),
     order: z.number().optional(),
   }),
 });
