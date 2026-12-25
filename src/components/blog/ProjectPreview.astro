@@ -12,49 +12,43 @@ const truncatedSummary = summary?.length > 150 ? summary.slice(0, 150) + '...' :
 ---
 
 <div class="card h-100" data-aos="fade-up">
-  {
-    featuredImage && (
-      <a href={path}>
-        <div class="card-img-top aspect-ratio-16-9">
-          <img
-            src={`/static/images/${featuredImage}`}
-            alt={title}
-            class="w-100 h-100 object-fit-cover"
-          />
-        </div>
-      </a>
-    )
-  }
+  {featuredImage && (
+    <a href={path}>
+      <div class="card-img-top aspect-ratio-16-9">
+        <img
+          src={`/static/images/${featuredImage}`}
+          alt={title}
+          class="w-100 h-100 object-fit-cover"
+        />
+      </div>
+    </a>
+  )}
   <div class="card-body">
     <h2 class="card-title h5">
       <a href={path}>{title}</a>
     </h2>
     <p class="card-text">{truncatedSummary}</p>
     <div class="d-flex gap-2 mb-3">
-      {
-        githubUrl && (
-          <a
-            href={githubUrl}
-            class="btn btn-sm btn-outline-primary"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            GitHub
-          </a>
-        )
-      }
-      {
-        liveUrl && (
-          <a
-            href={liveUrl}
-            class="btn btn-sm btn-outline-primary"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Live Site
-          </a>
-        )
-      }
+      {githubUrl && (
+        <a
+          href={githubUrl}
+          class="btn btn-sm btn-outline-primary"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          GitHub
+        </a>
+      )}
+      {liveUrl && (
+        <a
+          href={liveUrl}
+          class="btn btn-sm btn-outline-primary"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Live Site
+        </a>
+      )}
     </div>
     <TagList tags={tags || []} />
   </div>

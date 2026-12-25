@@ -21,19 +21,17 @@ const truncatedSummary =
 ---
 
 <div class="card h-100" data-aos="fade-up" data-aos-delay={100}>
-  {
-    post.featuredImage && (
-      <a href={post.path}>
-        <div class="card-img-top aspect-ratio-16-9">
-          <img
-            src={`/static/images/${post.featuredImage}`}
-            alt={post.title}
-            class="w-100 h-100 object-fit-cover"
-          />
-        </div>
-      </a>
-    )
-  }
+  {post.featuredImage && (
+    <a href={post.path}>
+      <div class="card-img-top aspect-ratio-16-9">
+        <img
+          src={`/static/images/${post.featuredImage}`}
+          alt={post.title}
+          class="w-100 h-100 object-fit-cover"
+        />
+      </div>
+    </a>
+  )}
   <div class="card-body">
     <h2 class="card-title h5">
       <a href={post.path}>{post.title}</a>
@@ -41,28 +39,24 @@ const truncatedSummary =
     <p class="card-text text-muted small d-flex justify-content-between">
       <span>
         Published
-        {
-          new Date(post.date).toLocaleDateString('en-US', {
-            year: 'numeric',
-            month: 'long',
-            day: 'numeric',
-          })
-        }
+        {new Date(post.date).toLocaleDateString('en-US', {
+          year: 'numeric',
+          month: 'long',
+          day: 'numeric',
+        })}
       </span>
-      <span
-        ><em>
-          {
-            post.updated && (
-              <>
-                Updated{' '}
-                {new Date(post.updated).toLocaleDateString('en-US', {
-                  year: 'numeric',
-                  month: 'long',
-                  day: 'numeric',
-                })}
-              </>
-            )
-          }
+      <span>
+        <em>
+          {post.updated && (
+            <>
+              Updated{' '}
+              {new Date(post.updated).toLocaleDateString('en-US', {
+                year: 'numeric',
+                month: 'long',
+                day: 'numeric',
+              })}
+            </>
+          )}
         </em>
       </span>
     </p>

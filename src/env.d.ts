@@ -13,14 +13,3 @@ declare module '*.astro' {
   const Component: ComponentType;
   export default Component;
 }
-
-// Add this to ensure TypeScript checks .astro files
-declare module 'astro:content' {
-  interface Render {
-    '.md': Promise<{
-      Content: import('astro').MarkdownInstance<{}>['Content'];
-      headings: import('astro').MarkdownHeading[];
-      remarkPluginFrontmatter: Record<string, any>;
-    }>;
-  }
-}

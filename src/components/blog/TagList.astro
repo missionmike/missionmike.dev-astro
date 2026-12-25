@@ -7,22 +7,20 @@ interface Props {
 const { tags, animate = false } = Astro.props;
 ---
 
-{
-  tags && tags.length > 0 && (
-    <div class="tag-container">
-      {tags.map((tag: string, index: number) => (
-        <a
-          href={`/blog/tag/${tag.toLowerCase()}`}
-          class="tag-link"
-          data-aos={animate ? (index % 2 === 0 ? 'fade-left' : 'fade-up') : undefined}
-          data-aos-delay={animate ? 300 + index * 50 : undefined}
-        >
-          {tag}
-        </a>
-      ))}
-    </div>
-  )
-}
+{tags && tags.length > 0 && (
+  <div class="tag-container">
+    {tags.map((tag: string, index: number) => (
+      <a
+        href={`/blog/tag/${tag.toLowerCase()}`}
+        class="tag-link"
+        data-aos={animate ? (index % 2 === 0 ? 'fade-left' : 'fade-up') : undefined}
+        data-aos-delay={animate ? 300 + index * 50 : undefined}
+      >
+        {tag}
+      </a>
+    ))}
+  </div>
+)}
 
 <style>
   .tag-container {

@@ -33,57 +33,53 @@ const legacyPosts = sortedPosts.filter((post: Post) => post.data.tags?.includes(
 
     {/* Current Posts Section */}
     <div class="row mb-5">
-      {
-        currentPosts.map((post: Post) => (
-          <div class="col-md-6 mb-5">
-            <BlogPreview
-              post={{
-                title: post.data.title,
-                date: post.data.date,
-                updated: post.data.updated,
-                summary: post.data.summary || '',
-                path: `/blog/${post.slug}`,
-                tags: post.data.tags || [],
-                featuredImage: post.data.featuredImage,
-              }}
-            />
-          </div>
-        ))
-      }
+      {currentPosts.map((post: Post) => (
+        <div class="col-md-6 mb-5">
+          <BlogPreview
+            post={{
+              title: post.data.title,
+              date: post.data.date,
+              updated: post.data.updated,
+              summary: post.data.summary || '',
+              path: `/blog/${post.id}`,
+              tags: post.data.tags || [],
+              featuredImage: post.data.featuredImage,
+            }}
+          />
+        </div>
+      ))}
     </div>
 
     {/* Legacy Posts Section */}
-    {
-      legacyPosts.length > 0 && (
-        <>
-          <div class="legacy-section">
-            <h2 class="mb-3">Legacy Content Archive</h2>
-            <p class="text-muted mb-4">
-              These posts contain older content that, while potentially outdated, are preserved for
-              historical reference. They may discuss deprecated technologies or outdated practices,
-              but remain available to track the evolution of my work and thoughts over time.
-            </p>
-            <div class="row legacy-posts">
-              {legacyPosts.map((post: Post) => (
-                <div class="col-md-6 mb-5 legacy-post">
-                  <BlogPreview
-                    post={{
-                      title: post.data.title,
-                      date: post.data.date,
-                      updated: post.data.updated,
-                      summary: post.data.summary || '',
-                      path: `/blog/${post.slug}`,
-                      tags: post.data.tags || [],
-                      featuredImage: post.data.featuredImage,
-                    }}
-                  />
-                </div>
-              ))}
-            </div>
+    {legacyPosts.length > 0 && (
+      <>
+        <div class="legacy-section">
+          <h2 class="mb-3">Legacy Content Archive</h2>
+          <p class="text-muted mb-4">
+            These posts contain older content that, while potentially outdated, are preserved for
+            historical reference. They may discuss deprecated technologies or outdated practices,
+            but remain available to track the evolution of my work and thoughts over time.
+          </p>
+          <div class="row legacy-posts">
+            {legacyPosts.map((post: Post) => (
+              <div class="col-md-6 mb-5 legacy-post">
+                <BlogPreview
+                  post={{
+                    title: post.data.title,
+                    date: post.data.date,
+                    updated: post.data.updated,
+                    summary: post.data.summary || '',
+                    path: `/blog/${post.id}`,
+                    tags: post.data.tags || [],
+                    featuredImage: post.data.featuredImage,
+                  }}
+                />
+              </div>
+            ))}
           </div>
-        </>
-      )
-    }
+        </div>
+      </>
+    )}
   </div>
 </Layout>
 

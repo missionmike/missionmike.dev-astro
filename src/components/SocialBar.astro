@@ -14,14 +14,12 @@ const socialLinks = [
 ---
 
 <div class="social-bar">
-  {
-    socialLinks.map((link) => (
-      <a href={link.url} target="_blank" rel="noopener noreferrer" class="social-link">
-        <i class={`fab fa-${link.icon}`} />
-        <span class="sr-only">{link.name}</span>
-      </a>
-    ))
-  }
+  {socialLinks.map((link) => (
+    <a href={link.url} target="_blank" rel="noopener noreferrer" class="social-link">
+      <i class={`fab fa-${link.icon}`} />
+      <span class="sr-only">{link.name}</span>
+    </a>
+  ))}
 </div>
 
 <style>

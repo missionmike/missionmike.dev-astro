@@ -40,22 +40,20 @@ const sortedPosts = posts.sort(
   <div class="container py-5">
     <h1 class="mb-4">Posts tagged with "{tag}"</h1>
     <div class="row">
-      {
-        sortedPosts.map((post, index) => (
-          <div class="col-md-6 mb-4" data-aos="fade-up" data-aos-delay={index * 100}>
-            <BlogPreview
-              post={{
-                title: post.data.title,
-                date: post.data.date,
-                summary: post.data.summary || '',
-                path: `/blog/${post.slug}`,
-                tags: post.data.tags || [],
-                featuredImage: post.data.featuredImage,
-              }}
-            />
-          </div>
-        ))
-      }
+      {sortedPosts.map((post, index) => (
+        <div class="col-md-6 mb-4" data-aos="fade-up" data-aos-delay={index * 100}>
+          <BlogPreview
+            post={{
+              title: post.data.title,
+              date: post.data.date,
+              summary: post.data.summary || '',
+              path: `/blog/${post.id}`,
+              tags: post.data.tags || [],
+              featuredImage: post.data.featuredImage,
+            }}
+          />
+        </div>
+      ))}
     </div>
   </div>
 </Layout>

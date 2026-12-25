@@ -15,34 +15,32 @@ const { photos, columnIndex } = Astro.props;
 ---
 
 <div class="column">
-  {
-    photos
-      .filter((_, i) => i % 3 === columnIndex)
-      .map((photo) => (
-        <div
-          class={`photo-tile ${photo.size || 'small'}`}
-          data-aos={columnIndex === 0 ? 'fade-right' : columnIndex === 1 ? 'fade-up' : 'fade-left'}
-          data-aos-delay={columnIndex === 1 ? 100 : columnIndex === 2 ? 200 : 0}
+  {photos
+    .filter((_, i) => i % 3 === columnIndex)
+    .map((photo) => (
+      <div
+        class={`photo-tile ${photo.size || 'small'}`}
+        data-aos={columnIndex === 0 ? 'fade-right' : columnIndex === 1 ? 'fade-up' : 'fade-left'}
+        data-aos-delay={columnIndex === 1 ? 100 : columnIndex === 2 ? 200 : 0}
+      >
+        <button
+          class="photo-button"
+          data-src={photo.src}
+          data-alt={photo.alt}
+          data-caption={photo.caption}
         >
-          <button
-            class="photo-button"
-            data-src={photo.src}
-            data-alt={photo.alt}
-            data-caption={photo.caption}
-          >
-            <img
-              src={photo.src}
-              alt={photo.alt}
-              class="photo"
-              data-aos={
-                columnIndex === 0 ? 'fade-right' : columnIndex === 1 ? 'fade-up' : 'fade-left'
-              }
-              data-aos-delay={columnIndex === 1 ? 100 : columnIndex === 2 ? 200 : 0}
-            />
-          </button>
-        </div>
-      ))
-  }
+          <img
+            src={photo.src}
+            alt={photo.alt}
+            class="photo"
+            data-aos={
+              columnIndex === 0 ? 'fade-right' : columnIndex === 1 ? 'fade-up' : 'fade-left'
+            }
+            data-aos-delay={columnIndex === 1 ? 100 : columnIndex === 2 ? 200 : 0}
+          />
+        </button>
+      </div>
+    ))}
 </div>
 
 <style>

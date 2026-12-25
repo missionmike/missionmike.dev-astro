@@ -22,16 +22,14 @@ const sortedProjects: Project[] = projects.sort((a: Project, b: Project) => {
   <div class="container">
     <h1 class="mb-4">Projects</h1>
     <div class="projects-container">
-      {
-        sortedProjects.map((project: Project) => (
-          <ProjectPreview
-            project={{
-              ...project.data,
-              path: `/project/${project.slug}`,
-            }}
-          />
-        ))
-      }
+      {sortedProjects.map((project: Project) => (
+        <ProjectPreview
+          project={{
+            ...project.data,
+            path: `/project/${project.id}`,
+          }}
+        />
+      ))}
     </div>
   </div>
 </Layout>
